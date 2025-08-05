@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación de Boda</title>
+
+  <!-- Fuente Cinzel -->
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cinzel', serif;
+      text-align: center;
+      background-color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    /* SECCIÓN SUPERIOR con fondo de la foto */
+    .seccion-superior {
+      position: relative;
+      width: 100%;
+      height: auto;
+      min-height: 550px;
+      background-image: url('boda1.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .logo {
+      width: 90%;
+      max-width: 350px;
+      margin: 30px auto 15px;
+      z-index: 2;
+    }
+
+    .fecha {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-top: 10px;
+      color: #000;
+      z-index: 2;
+    }
+
+    .countdown-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-top: 40px;
+      margin-bottom: 30px;
+      width: 100%;
+      max-width: 350px;
+      z-index: 2;
+    }
+
+    .countdown-numeros {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 10px;
+    }
+
+    .cuadro {
+      background-color: white;
+      color: black;
+      border-radius: 10px;
+      flex: 1;
+      padding: 15px 0;
+      font-size: 26px;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .countdown-textos {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      color: black;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    audio {
+      margin: 30px auto 10px;
+      width: 90%;
+      max-width: 400px;
+      z-index: 2;
+    }
+
+    /* Animación */
+    .animated {
+      animation: pulsoZoom 0.6s ease;
+    }
+
+    @keyframes pulsoZoom {
+      0% {
+        transform: scale(1.3);
+        opacity: 0.5;
+      }
+      40% {
+        transform: scale(0.9);
+        opacity: 1;
+      }
+      70% {
+        transform: scale(1.05);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .momentos-especiales {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  padding: 20px;
+  z-index: 2;
+
+  background-image: url('fondoseccion2.jpg');
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-position: center;
+  background-color: white; /* por si la imagen no llena todo */
+}
+
+
+    .contenedor-frase {
+      background-color: white;
+      border-radius: 15px;
+      padding: 25px 20px;
+      max-width: 380px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .frase {
+      font-family: 'Cinzel', serif;
+      font-weight: 400;
+      font-size: 16px;
+      color: #222;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    .logo-frase {
+      max-width: 140px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 480px) {
+      .fecha {
+        font-size: 22px;
+      }
+
+      .cuadro {
+        font-size: 22px;
+        padding: 12px 0;
+      }
+
+      .countdown-textos {
+        font-size: 12px;
+      }
+
+      .countdown-wrapper {
+        max-width: 320px;
+      }
+
+      .seccion-superior {
+        min-height: 550px;
+        background-position: center top;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SECCIÓN 1: LOGO + FECHA + CUENTA REGRESIVA + MÚSICA -->
+  <div class="seccion-superior">
+    <img src="logoboda.png" alt="Logo Boda" class="logo">
+    <div class="fecha">23 / AGOSTO / 2025</div>
+
+    <div class="countdown-wrapper">
+      <div class="countdown-numeros">
+        <div class="cuadro" id="dias">--</div>
+        <div class="cuadro" id="horas">--</div>
+        <div class="cuadro" id="minutos">--</div>
+        <div class="cuadro" id="segundos">--</div>
+      </div>
+      <div class="countdown-textos">
+        <span>Días</span>
+        <span>Horas</span>
+        <span>Min.</span>
+        <span>Seg.</span>
+      </div>
+    </div>
+
+    <audio controls>
+      <source src="boda1.mp3" type="audio/mp3">
+      Tu navegador no soporta audio :(
+    </audio>
+  </div>
+
+  <!-- SECCIÓN 2: FRASE + LOGO -->
+  <section class="momentos-especiales">
+    <div class="contenedor-frase">
+      <p class="frase">
+        Hay momentos en la vida que son especiales por sí solos.<br>
+        Compartirlos con las personas que quieres los convierte inolvidables.
+      </p>
+      <img src="logoyachi.png" alt="Logo Yachi" class="logo-frase">
+    </div>
+  </section>
+
+  <!-- Script de cuenta regresiva -->
+  <script>
+    const cuadros = {
+      dias: document.getElementById("dias"),
+      horas: document.getElementById("horas"),
+      minutos: document.getElementById("minutos"),
+      segundos: document.getElementById("segundos"),
+    };
+
+    function actualizarCuentaRegresiva() {
+      const fechaBoda = new Date("August 23, 2025 17:00:00").getTime();
+      const ahora = new Date().getTime();
+      const diferencia = fechaBoda - ahora;
+
+      if (diferencia <= 0) {
+        document.querySelector('.countdown-wrapper').innerHTML = "¡Ya comenzó la boda!";
+        return;
+      }
+
+      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+      const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+      const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+      const valores = { dias, horas, minutos, segundos };
+
+      for (const [clave, valor] of Object.entries(valores)) {
+        if (cuadros[clave].textContent != valor) {
+          cuadros[clave].textContent = valor;
+          cuadros[clave].classList.add('animated');
+          setTimeout(() => cuadros[clave].classList.remove('animated'), 600);
+        }
+      }
+    }
+
+    setInterval(actualizarCuentaRegresiva, 1000);
+    actualizarCuentaRegresiva();
+  </script>
+</body>
+</html>
